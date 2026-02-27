@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Privacy Policy - أجندة Agenda</title>
+    <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,300;0,400;0,600;0,700;1,400&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --accent: #1E6FD9;
+            --accent-light: #EBF3FE;
+            --warm: #E8913A;
+            --warm-light: #FEF5EB;
+            --bg: #F7F8FA;
+            --card: #FFFFFF;
+            --text: #1C1E26;
+            --text2: #555770;
+            --text3: #8B8DA3;
+            --border: #E4E6ED;
+            --green: #28A660;
+            --green-light: #EDFAF2;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.85;
+            -webkit-font-smoothing: antialiased;
+        }
+        .header {
+            background: linear-gradient(160deg, #0F2847 0%, #1A4A8A 50%, #2268BE 100%);
+            padding: 48px 24px 44px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -100px; right: -80px;
+            width: 350px; height: 350px;
+            background: radial-gradient(circle, rgba(232,145,58,0.12) 0%, transparent 65%);
+            border-radius: 50%;
+        }
+        .header::after {
+            content: '';
+            position: absolute;
+            bottom: -60px; left: -40px;
+            width: 250px; height: 250px;
+            background: radial-gradient(circle, rgba(30,111,217,0.15) 0%, transparent 65%);
+            border-radius: 50%;
+        }
+        .header-inner { position: relative; z-index: 1; max-width: 600px; margin: 0 auto; }
+        .app-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.15);
+            border-radius: 14px;
+            padding: 10px 20px;
+            margin-bottom: 20px;
+        }
+        .app-badge span { color: white; font-size: 15px; font-weight: 600; letter-spacing: 0.3px; }
+        .header h1 {
+            color: white;
+            font-family: 'Source Serif 4', serif;
+            font-size: 30px;
+            font-weight: 700;
+            margin-bottom: 6px;
+            letter-spacing: -0.3px;
+        }
+        .header .subtitle { color: rgba(255,255,255,0.7); font-size: 15px; font-weight: 400; }
+        .lang-switch { display: flex; justify-content: center; gap: 6px; margin-top: 22px; }
+        .lang-btn {
+            padding: 9px 28px;
+            border: 1.5px solid rgba(255,255,255,0.25);
+            background: transparent;
+            color: rgba(255,255,255,0.8);
+            border-radius: 100px;
+            cursor: pointer;
+            font-size: 13.5px;
+            font-weight: 600;
+            transition: all 0.25s ease;
+            font-family: inherit;
+        }
+        .lang-btn.active {
+            background: white;
+            color: #1A4A8A;
+            border-color: white;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.15);
+        }
+        .lang-btn:hover:not(.active) { border-color: rgba(255,255,255,0.5); background: rgba(255,255,255,0.08); }
+        .container { max-width: 700px; margin: 0 auto; padding: 36px 20px 50px; }
+        .meta-bar {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 14px 20px; background: var(--card); border-radius: 12px;
+            border: 1px solid var(--border); margin-bottom: 28px;
+            font-size: 13px; color: var(--text3); flex-wrap: wrap; gap: 8px;
+        }
+        .meta-bar .version {
+            background: var(--accent-light); color: var(--accent);
+            padding: 3px 10px; border-radius: 6px; font-weight: 600; font-size: 12px;
+        }
+        .toc {
+            background: var(--card); border-radius: 14px;
+            border: 1px solid var(--border); padding: 24px 28px; margin-bottom: 28px;
+        }
+        .toc h3 {
+            font-size: 13px; text-transform: uppercase; letter-spacing: 1.2px;
+            color: var(--text3); margin-bottom: 14px; font-weight: 700;
+        }
+        [dir="rtl"] .toc h3 { letter-spacing: 0; }
+        .toc ol { list-style: none; counter-reset: toc; padding: 0; }
+        .toc li { counter-increment: toc; padding: 6px 0; border-bottom: 1px solid #F0F1F5; }
+        .toc li:last-child { border-bottom: none; }
+        .toc a {
+            color: var(--text2); text-decoration: none; font-size: 14px; font-weight: 500;
+            transition: color 0.2s; display: flex; align-items: center; gap: 10px;
+        }
+        .toc a:hover { color: var(--accent); }
+        .toc a::before {
+            content: counter(toc, decimal-leading-zero);
+            color: var(--text3); font-size: 12px; font-weight: 700; min-width: 24px;
+        }
+        [dir="rtl"] .toc a { flex-direction: row-reverse; }
+        .section {
+            background: var(--card); border-radius: 14px; padding: 32px;
+            margin-bottom: 16px; border: 1px solid var(--border); transition: box-shadow 0.3s ease;
+        }
+        .section:hover { box-shadow: 0 2px 16px rgba(0,0,0,0.04); }
+        .section-number {
+            display: inline-block; font-size: 11px; font-weight: 700;
+            color: var(--accent); background: var(--accent-light);
+            padding: 3px 10px; border-radius: 6px; margin-bottom: 10px; letter-spacing: 0.5px;
+        }
+        .section h2 {
+            font-family: 'Source Serif 4', serif; font-size: 20px; font-weight: 700;
+            margin-bottom: 14px; color: var(--text); letter-spacing: -0.2px;
+        }
+        [dir="rtl"] .section h2 { font-family: 'IBM Plex Sans Arabic', serif; }
+        .section p { color: var(--text2); font-size: 14.5px; margin-bottom: 12px; }
+        .section p:last-child { margin-bottom: 0; }
+        .section ul { padding-left: 0; margin: 12px 0; list-style: none; }
+        .section li {
+            color: var(--text2); font-size: 14.5px; margin-bottom: 8px;
+            padding-left: 24px; position: relative;
+        }
+        .section li::before {
+            content: ''; position: absolute; left: 4px; top: 9px;
+            width: 8px; height: 8px; border-radius: 50%;
+            background: var(--accent-light); border: 2px solid var(--accent);
+        }
+        [dir="rtl"] .section ul { padding-right: 0; }
+        [dir="rtl"] .section li { padding-left: 0; padding-right: 24px; }
+        [dir="rtl"] .section li::before { left: auto; right: 4px; }
+        .callout { border-radius: 10px; padding: 16px 20px; margin: 16px 0 8px; font-size: 14px; }
+        .callout-info { background: var(--accent-light); border-left: 3px solid var(--accent); color: #1A4A8A; }
+        .callout-success { background: var(--green-light); border-left: 3px solid var(--green); color: #1A5E38; }
+        .callout-warm { background: var(--warm-light); border-left: 3px solid var(--warm); color: #7A4A12; }
+        [dir="rtl"] .callout-info, [dir="rtl"] .callout-success, [dir="rtl"] .callout-warm { border-left: none; }
+        [dir="rtl"] .callout-info { border-right: 3px solid var(--accent); }
+        [dir="rtl"] .callout-success { border-right: 3px solid var(--green); }
+        [dir="rtl"] .callout-warm { border-right: 3px solid var(--warm); }
+        .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
+        .contact-item { background: var(--bg); border-radius: 10px; padding: 14px 16px; border: 1px solid var(--border); }
+        .contact-item .label {
+            font-size: 11px; text-transform: uppercase; letter-spacing: 0.8px;
+            color: var(--text3); font-weight: 700; margin-bottom: 4px;
+        }
+        [dir="rtl"] .contact-item .label { letter-spacing: 0; }
+        .contact-item .value { font-size: 14px; color: var(--text); font-weight: 500; word-break: break-all; }
+        .contact-item a { color: var(--accent); text-decoration: none; }
+        .footer { text-align: center; padding: 28px 20px; color: var(--text3); font-size: 12.5px; line-height: 2; }
+        .footer-line { width: 40px; height: 2px; background: var(--border); margin: 0 auto 16px; border-radius: 2px; }
+        .hidden { display: none; }
+        @media (max-width: 520px) {
+            .header { padding: 36px 16px 32px; }
+            .header h1 { font-size: 24px; }
+            .section { padding: 24px 20px; }
+            .container { padding: 24px 12px 40px; }
+            .contact-grid { grid-template-columns: 1fr; }
+            .meta-bar { flex-direction: column; align-items: flex-start; }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="header-inner">
+            <div class="app-badge"><span>🕐 أجندة - Agenda</span></div>
+            <h1>Privacy Policy</h1>
+            <p class="subtitle">سياسة الخصوصية</p>
+            <div class="lang-switch">
+                <button class="lang-btn active" onclick="switchLang('en')">English</button>
+                <button class="lang-btn" onclick="switchLang('ar')">العربية</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ══ ENGLISH ══ -->
+    <div id="en" class="container">
+        <div class="meta-bar"><span>Effective: February 27, 2026</span><span class="version">v1.0</span></div>
+        <div class="toc"><h3>Table of Contents</h3><ol>
+            <li><a href="#en-1">Overview & Scope</a></li>
+            <li><a href="#en-2">Information We Do Not Collect</a></li>
+            <li><a href="#en-3">On-Device Data</a></li>
+            <li><a href="#en-4">iCloud Backup</a></li>
+            <li><a href="#en-5">Local Notifications</a></li>
+            <li><a href="#en-6">AI-Powered Insights</a></li>
+            <li><a href="#en-7">Third-Party Services</a></li>
+            <li><a href="#en-8">Data Security</a></li>
+            <li><a href="#en-9">Data Retention & Deletion</a></li>
+            <li><a href="#en-10">Children's Privacy</a></li>
+            <li><a href="#en-11">International Users</a></li>
+            <li><a href="#en-12">Your Rights</a></li>
+            <li><a href="#en-13">Policy Updates</a></li>
+            <li><a href="#en-14">Contact Information</a></li>
+        </ol></div>
+
+        <div class="section" id="en-1"><span class="section-number">SECTION 01</span><h2>Overview & Scope</h2>
+            <p>This Privacy Policy describes how the "أجندة - Agenda" mobile application (referred to as "the App," "we," or "our") handles information when you use our task management, reminder, and checklist services.</p>
+            <p>The App is designed with a privacy-first architecture. It operates entirely offline, requires no user account, and performs all data processing locally on your device. This policy applies to all versions of the App distributed through the Apple App Store.</p>
+            <div class="callout callout-success"><strong>Our commitment:</strong> We believe productivity tools should never come at the cost of your privacy. The App is built so that your personal data stays exactly where it belongs — on your device, under your control.</div>
+        </div>
+
+        <div class="section" id="en-2"><span class="section-number">SECTION 02</span><h2>Information We Do Not Collect</h2>
+            <p>To be completely transparent, the following is an explicit list of data we <strong>do not</strong> collect, access, or process:</p>
+            <ul>
+                <li>Personal identifiers (name, email, phone number, address)</li>
+                <li>Device identifiers (IDFA, IDFV, or hardware serial numbers)</li>
+                <li>Location data (GPS, IP-based, or approximate location)</li>
+                <li>Usage analytics or behavioral data</li>
+                <li>Browsing history or search queries</li>
+                <li>Contacts, photos, or other on-device content</li>
+                <li>Financial or payment information</li>
+                <li>Health, fitness, or biometric data</li>
+            </ul>
+            <div class="callout callout-info"><strong>No accounts needed:</strong> The App does not require registration, login, or any form of authentication. You can use every feature immediately after installation.</div>
+        </div>
+
+        <div class="section" id="en-3"><span class="section-number">SECTION 03</span><h2>On-Device Data</h2>
+            <p>The App stores the following types of content <strong>locally on your device only</strong>, using Apple's SwiftData framework:</p>
+            <ul>
+                <li><strong>Reminders:</strong> Titles, notes, dates, repeat settings, priority levels, and completion status</li>
+                <li><strong>Checklists:</strong> Group names, task items, scheduling preferences, and progress states</li>
+                <li><strong>Task Logs:</strong> Completion timestamps and performance history used for local statistics</li>
+                <li><strong>Preferences:</strong> Your selected language, theme, notification sounds, and display settings</li>
+            </ul>
+            <p>All of this data is stored within the App's private sandboxed container on your device. No other app or service — including us — can access this data. If you delete the App, all locally stored data is permanently erased by the operating system.</p>
+        </div>
+
+        <div class="section" id="en-4"><span class="section-number">SECTION 04</span><h2>iCloud Backup</h2>
+            <p>The App offers an optional backup and restore feature powered by your personal iCloud Drive account. When you choose to create a backup:</p>
+            <ul>
+                <li>A JSON file containing your reminders, checklists, and settings is created</li>
+                <li>This file is saved to a private folder within <strong>your</strong> iCloud Drive</li>
+                <li>The file is encrypted in transit and at rest by Apple's iCloud infrastructure</li>
+                <li>Only you can access, view, or delete these backup files</li>
+            </ul>
+            <p>We have no access to your iCloud account and cannot read, modify, or delete your backup files. This feature is entirely optional. iCloud data handling is governed by <a href="https://www.apple.com/legal/privacy/" style="color:var(--accent)">Apple's Privacy Policy</a>.</p>
+        </div>
+
+        <div class="section" id="en-5"><span class="section-number">SECTION 05</span><h2>Local Notifications</h2>
+            <p>The App requests permission to send local notifications, used exclusively to deliver your task reminders and checklist alerts at the times you configure.</p>
+            <ul>
+                <li>All notifications are scheduled and triggered <strong>locally by iOS</strong> on your device</li>
+                <li>No notification content is routed through any remote server</li>
+                <li>We do not use push notification services (APNs) or any cloud-based messaging infrastructure</li>
+                <li>Notification permission is optional; the App remains fully functional without it</li>
+            </ul>
+        </div>
+
+        <div class="section" id="en-6"><span class="section-number">SECTION 06</span><h2>AI-Powered Insights</h2>
+            <p>The App includes an intelligent analysis engine that provides productivity insights, streak tracking, workload warnings, and personalized suggestions.</p>
+            <div class="callout callout-success"><strong>100% on-device processing:</strong> All AI analysis runs locally using your device's processor. No data is sent to OpenAI, Google, or any other cloud AI service. No machine learning models are downloaded or updated from the internet.</div>
+            <p>The analysis engine examines patterns in your locally stored tasks — such as completion rates, timing trends, and scheduling habits — to generate helpful insights. These insights are computed in real-time and are never stored, transmitted, or shared.</p>
+        </div>
+
+        <div class="section" id="en-7"><span class="section-number">SECTION 07</span><h2>Third-Party Services</h2>
+            <p>The App does not integrate with, or transmit data to, any third-party services:</p>
+            <ul>
+                <li><strong>No advertising networks:</strong> The App contains no ads and no advertising SDKs</li>
+                <li><strong>No analytics platforms:</strong> No Firebase, Mixpanel, Amplitude, or similar tools</li>
+                <li><strong>No crash reporting:</strong> No Crashlytics, Sentry, or Bugsnag integration</li>
+                <li><strong>No social media SDKs:</strong> No Facebook, Google, or Twitter frameworks</li>
+                <li><strong>No network requests:</strong> The App makes zero outbound network connections during normal operation</li>
+            </ul>
+            <p>The only external communication that may occur is through Apple's iCloud service when you explicitly initiate a backup or restore operation.</p>
+        </div>
+
+        <div class="section" id="en-8"><span class="section-number">SECTION 08</span><h2>Data Security</h2>
+            <p>Your data benefits from multiple layers of protection provided by iOS:</p>
+            <ul>
+                <li><strong>App Sandboxing:</strong> Each app runs in an isolated environment. No other app can access your Agenda data.</li>
+                <li><strong>Hardware Encryption:</strong> All data on modern iOS devices is encrypted at the hardware level using AES-256.</li>
+                <li><strong>Keychain Protection:</strong> Sensitive app preferences are secured using iOS Keychain Services.</li>
+                <li><strong>Secure Boot Chain:</strong> iOS verifies system integrity at every stage of the boot process.</li>
+            </ul>
+            <p>Since we do not operate servers or databases, there is no risk of server-side data breaches or unauthorized access from our infrastructure.</p>
+        </div>
+
+        <div class="section" id="en-9"><span class="section-number">SECTION 09</span><h2>Data Retention & Deletion</h2>
+            <p>Because all data is stored locally on your device:</p>
+            <ul>
+                <li><strong>Retention:</strong> Your data persists as long as the App is installed and you choose to keep it</li>
+                <li><strong>In-app deletion:</strong> You can delete individual reminders, checklists, or task logs at any time</li>
+                <li><strong>Complete deletion:</strong> Uninstalling the App permanently removes all associated data</li>
+                <li><strong>iCloud backups:</strong> Backup files can be deleted manually from the Files app or from the App's backup screen</li>
+            </ul>
+            <p>There is no data stored on our side that requires a deletion request.</p>
+        </div>
+
+        <div class="section" id="en-10"><span class="section-number">SECTION 10</span><h2>Children's Privacy</h2>
+            <p>The App is suitable for users of all ages. Since we do not collect any personal information from any user, we inherently comply with the Children's Online Privacy Protection Act (COPPA), the GDPR provisions for minors, and similar regulations worldwide.</p>
+            <p>Parents and guardians can feel confident that their children's information is not being collected, tracked, or shared when using this App.</p>
+        </div>
+
+        <div class="section" id="en-11"><span class="section-number">SECTION 11</span><h2>International Users</h2>
+            <p>The App supports 40 languages and is available globally. Since no personal data is collected or transferred, there are no cross-border data transfers. The App complies with:</p>
+            <ul>
+                <li><strong>GDPR</strong> (European Union General Data Protection Regulation)</li>
+                <li><strong>CCPA</strong> (California Consumer Privacy Act)</li>
+                <li><strong>PDPL</strong> (Saudi Arabia Personal Data Protection Law)</li>
+                <li><strong>LGPD</strong> (Brazil's General Data Protection Law)</li>
+            </ul>
+            <p>No matter where you are in the world, your data stays on your device.</p>
+        </div>
+
+        <div class="section" id="en-12"><span class="section-number">SECTION 12</span><h2>Your Rights</h2>
+            <p>Under applicable privacy laws, you may have the right to access, correct, delete, or port your personal data. Because the App does not collect or store data on external servers:</p>
+            <ul>
+                <li><strong>Access & Portability:</strong> All your data is already in your possession. Export it anytime using the backup feature.</li>
+                <li><strong>Correction:</strong> Edit any task, reminder, or checklist directly within the App.</li>
+                <li><strong>Deletion:</strong> Full control to delete any data within the App or by uninstalling it.</li>
+                <li><strong>Restriction:</strong> No automated processing or profiling of your data beyond your device.</li>
+            </ul>
+        </div>
+
+        <div class="section" id="en-13"><span class="section-number">SECTION 13</span><h2>Policy Updates</h2>
+            <p>We may update this Privacy Policy to reflect changes in the App's features or applicable laws. When we do:</p>
+            <ul>
+                <li>The "Effective Date" at the top of this page will be updated</li>
+                <li>Material changes will be highlighted in the App's release notes</li>
+                <li>The updated policy will be published at this same URL</li>
+            </ul>
+            <p>Continued use of the App after changes constitutes acceptance of the updated policy.</p>
+        </div>
+
+        <div class="section" id="en-14"><span class="section-number">SECTION 14</span><h2>Contact Information</h2>
+            <p>If you have questions, concerns, or feedback regarding this Privacy Policy or the App's data practices, you are welcome to reach out:</p>
+            <div class="contact-grid">
+                <div class="contact-item"><div class="label">Email</div><div class="value"><a href="mailto:turki_fissal@me.com">turki_fissal@me.com</a></div></div>
+                <div class="contact-item"><div class="label">App Store</div><div class="value">أجندة - Agenda</div></div>
+                <div class="contact-item"><div class="label">Developer</div><div class="value">Turki Hasanin</div></div>
+                <div class="contact-item"><div class="label">Location</div><div class="value">Saudi Arabia</div></div>
+            </div>
+            <p style="margin-top:16px; font-size:13.5px; color:var(--text3);">We aim to respond to all inquiries within 48 hours.</p>
+        </div>
+
+        <div class="footer"><div class="footer-line"></div>© 2026 Turki Hasanin — All rights reserved.<br>Last reviewed: February 27, 2026.</div>
+    </div>
+
+    <!-- ══ ARABIC ══ -->
+    <div id="ar" class="container hidden" dir="rtl">
+        <div class="meta-bar"><span>تاريخ السريان: ٢٧ فبراير ٢٠٢٦</span><span class="version">الإصدار ١.٠</span></div>
+        <div class="toc"><h3>المحتويات</h3><ol>
+            <li><a href="#ar-1">نظرة عامة ونطاق السياسة</a></li>
+            <li><a href="#ar-2">البيانات التي لا نجمعها</a></li>
+            <li><a href="#ar-3">البيانات المخزنة على الجهاز</a></li>
+            <li><a href="#ar-4">النسخ الاحتياطي عبر آي كلاود</a></li>
+            <li><a href="#ar-5">الإشعارات المحلية</a></li>
+            <li><a href="#ar-6">التحليلات الذكية</a></li>
+            <li><a href="#ar-7">خدمات الأطراف الثالثة</a></li>
+            <li><a href="#ar-8">أمان البيانات</a></li>
+            <li><a href="#ar-9">الاحتفاظ بالبيانات وحذفها</a></li>
+            <li><a href="#ar-10">خصوصية الأطفال</a></li>
+            <li><a href="#ar-11">المستخدمون الدوليون</a></li>
+            <li><a href="#ar-12">حقوقك</a></li>
+            <li><a href="#ar-13">تحديثات السياسة</a></li>
+            <li><a href="#ar-14">معلومات التواصل</a></li>
+        </ol></div>
+
+        <div class="section" id="ar-1"><span class="section-number">القسم ٠١</span><h2>نظرة عامة ونطاق السياسة</h2>
+            <p>تصف سياسة الخصوصية هذه كيفية تعامل تطبيق "أجندة - Agenda" (يُشار إليه بـ "التطبيق" أو "نحن") مع المعلومات عند استخدامك لخدمات إدارة المهام والتذكيرات وقوائم الفحص.</p>
+            <p>صُمم التطبيق وفق بنية تضع الخصوصية في المقام الأول. يعمل بالكامل بدون اتصال بالإنترنت، ولا يتطلب إنشاء حساب، وتتم جميع عمليات معالجة البيانات محلياً على جهازك. تنطبق هذه السياسة على جميع إصدارات التطبيق الموزعة عبر متجر Apple App Store.</p>
+            <div class="callout callout-success"><strong>التزامنا:</strong> نؤمن بأن أدوات الإنتاجية يجب ألا تأتي على حساب خصوصيتك. بُني التطبيق بحيث تبقى بياناتك الشخصية في المكان الذي تنتمي إليه — على جهازك، تحت سيطرتك الكاملة.</div>
+        </div>
+
+        <div class="section" id="ar-2"><span class="section-number">القسم ٠٢</span><h2>البيانات التي لا نجمعها</h2>
+            <p>بكل شفافية، فيما يلي قائمة صريحة بالبيانات التي <strong>لا</strong> نجمعها أو نصل إليها أو نعالجها بأي شكل:</p>
+            <ul>
+                <li>المعرّفات الشخصية (الاسم، البريد الإلكتروني، رقم الهاتف، العنوان)</li>
+                <li>معرّفات الجهاز (IDFA، IDFV، أو الأرقام التسلسلية)</li>
+                <li>بيانات الموقع (GPS، أو الموقع التقريبي عبر IP)</li>
+                <li>تحليلات الاستخدام أو البيانات السلوكية</li>
+                <li>سجل التصفح أو استعلامات البحث</li>
+                <li>جهات الاتصال أو الصور أو أي محتوى آخر على الجهاز</li>
+                <li>المعلومات المالية أو بيانات الدفع</li>
+                <li>البيانات الصحية أو الحيوية</li>
+            </ul>
+            <div class="callout callout-info"><strong>لا حاجة لإنشاء حساب:</strong> لا يتطلب التطبيق تسجيلاً أو تسجيل دخول أو أي شكل من أشكال المصادقة. يمكنك استخدام جميع الميزات فوراً بعد التثبيت.</div>
+        </div>
+
+        <div class="section" id="ar-3"><span class="section-number">القسم ٠٣</span><h2>البيانات المخزنة على الجهاز</h2>
+            <p>يخزّن التطبيق الأنواع التالية من المحتوى <strong>محلياً على جهازك فقط</strong>، باستخدام إطار عمل SwiftData من Apple:</p>
+            <ul>
+                <li><strong>التذكيرات:</strong> العناوين، الملاحظات، التواريخ، إعدادات التكرار، مستويات الأولوية، وحالة الإكمال</li>
+                <li><strong>قوائم الفحص:</strong> أسماء المجموعات، عناصر المهام، تفضيلات الجدولة، وحالات التقدم</li>
+                <li><strong>سجلات المهام:</strong> أوقات الإكمال وسجل الأداء المستخدم للإحصائيات المحلية</li>
+                <li><strong>التفضيلات:</strong> اللغة المختارة، السمة، أصوات الإشعارات، وإعدادات العرض</li>
+            </ul>
+            <p>تُخزّن جميع هذه البيانات ضمن حاوية التطبيق الخاصة والمعزولة على جهازك. لا يمكن لأي تطبيق أو خدمة أخرى — بما في ذلك نحن — الوصول إلى هذه البيانات. عند حذف التطبيق، يتم محو جميع البيانات المخزنة محلياً بشكل دائم.</p>
+        </div>
+
+        <div class="section" id="ar-4"><span class="section-number">القسم ٠٤</span><h2>النسخ الاحتياطي عبر آي كلاود</h2>
+            <p>يوفر التطبيق ميزة نسخ احتياطي واستعادة اختيارية تعمل من خلال حساب iCloud Drive الشخصي الخاص بك. عند إنشاء نسخة احتياطية:</p>
+            <ul>
+                <li>يتم إنشاء ملف JSON يحتوي على التذكيرات وقوائم الفحص والإعدادات</li>
+                <li>يُحفظ هذا الملف في مجلد خاص ضمن <strong>حسابك الشخصي</strong> في iCloud Drive</li>
+                <li>يكون الملف مشفراً أثناء النقل والتخزين بواسطة بنية Apple التحتية</li>
+                <li>أنت وحدك من يمكنه الوصول إلى ملفات النسخ الاحتياطي أو عرضها أو حذفها</li>
+            </ul>
+            <p>ليس لدينا أي وصول إلى حساب iCloud الخاص بك. هذه الميزة اختيارية بالكامل. يخضع التعامل مع بيانات iCloud لـ<a href="https://www.apple.com/legal/privacy/" style="color:var(--accent)">سياسة خصوصية Apple</a>.</p>
+        </div>
+
+        <div class="section" id="ar-5"><span class="section-number">القسم ٠٥</span><h2>الإشعارات المحلية</h2>
+            <p>يطلب التطبيق إذن إرسال إشعارات محلية، تُستخدم حصرياً لتسليم تذكيرات المهام وتنبيهات قوائم الفحص في الأوقات التي تحددها.</p>
+            <ul>
+                <li>جميع الإشعارات تُجدول وتُفعّل <strong>محلياً بواسطة iOS</strong> على جهازك</li>
+                <li>لا يتم توجيه محتوى الإشعارات عبر أي خادم خارجي</li>
+                <li>لا نستخدم خدمات الإشعارات الدفعية (APNs) أو أي بنية مراسلة سحابية</li>
+                <li>إذن الإشعارات اختياري؛ يظل التطبيق يعمل بكامل وظائفه بدونه</li>
+            </ul>
+        </div>
+
+        <div class="section" id="ar-6"><span class="section-number">القسم ٠٦</span><h2>التحليلات الذكية</h2>
+            <p>يتضمن التطبيق محرك تحليل ذكي يقدم رؤى إنتاجية، وتتبع الإنجازات المتتالية، وتحذيرات حجم العمل، واقتراحات مخصصة.</p>
+            <div class="callout callout-success"><strong>معالجة على الجهاز بنسبة ١٠٠٪:</strong> تعمل جميع التحليلات محلياً باستخدام معالج جهازك. لا تُرسل أي بيانات إلى OpenAI أو Google أو أي خدمة ذكاء اصطناعي سحابية. لا يتم تحميل أو تحديث أي نماذج تعلم آلي من الإنترنت.</div>
+            <p>يفحص محرك التحليل أنماطاً في مهامك المخزنة محلياً — مثل معدلات الإكمال واتجاهات التوقيت وعادات الجدولة — لتوليد رؤى مفيدة. تُحسب هذه الرؤى في الوقت الفعلي ولا يتم تخزينها أو نقلها أو مشاركتها أبداً.</p>
+        </div>
+
+        <div class="section" id="ar-7"><span class="section-number">القسم ٠٧</span><h2>خدمات الأطراف الثالثة</h2>
+            <p>لا يتكامل التطبيق مع أي خدمات خارجية ولا ينقل بيانات إليها:</p>
+            <ul>
+                <li><strong>لا شبكات إعلانية:</strong> لا يحتوي التطبيق على إعلانات أو أدوات تطوير إعلانية</li>
+                <li><strong>لا منصات تحليلات:</strong> لا Firebase أو Mixpanel أو Amplitude أو أدوات مماثلة</li>
+                <li><strong>لا تقارير أعطال:</strong> لا Crashlytics أو Sentry أو Bugsnag</li>
+                <li><strong>لا أدوات تواصل اجتماعي:</strong> لا أطر عمل Facebook أو Google أو Twitter</li>
+                <li><strong>لا اتصالات شبكية:</strong> لا يُجري التطبيق أي اتصالات صادرة أثناء التشغيل العادي</li>
+            </ul>
+            <p>الاتصال الخارجي الوحيد الذي قد يحدث هو من خلال خدمة iCloud من Apple عندما تبدأ عملية نسخ احتياطي أو استعادة بشكل صريح.</p>
+        </div>
+
+        <div class="section" id="ar-8"><span class="section-number">القسم ٠٨</span><h2>أمان البيانات</h2>
+            <p>تستفيد بياناتك من طبقات حماية متعددة يوفرها نظام iOS:</p>
+            <ul>
+                <li><strong>عزل التطبيقات (Sandboxing):</strong> يعمل كل تطبيق في بيئة معزولة. لا يمكن لأي تطبيق آخر الوصول إلى بيانات أجندة.</li>
+                <li><strong>التشفير على مستوى العتاد:</strong> جميع البيانات على أجهزة iOS الحديثة مشفرة بتقنية AES-256.</li>
+                <li><strong>حماية سلسلة المفاتيح:</strong> تُؤمّن تفضيلات التطبيق الحساسة باستخدام خدمات Keychain من iOS.</li>
+                <li><strong>سلسلة التمهيد الآمن:</strong> يتحقق iOS من سلامة النظام في كل مرحلة من مراحل التمهيد.</li>
+            </ul>
+            <p>نظراً لأننا لا نشغّل خوادم أو قواعد بيانات، فلا يوجد خطر حدوث اختراقات بيانات أو وصول غير مصرح به من بنيتنا التحتية.</p>
+        </div>
+
+        <div class="section" id="ar-9"><span class="section-number">القسم ٠٩</span><h2>الاحتفاظ بالبيانات وحذفها</h2>
+            <p>نظراً لأن جميع البيانات مخزنة محلياً على جهازك:</p>
+            <ul>
+                <li><strong>الاحتفاظ:</strong> تبقى بياناتك طالما التطبيق مثبت وتختار الاحتفاظ بها</li>
+                <li><strong>الحذف من التطبيق:</strong> يمكنك حذف التذكيرات أو قوائم الفحص أو سجلات المهام فردياً في أي وقت</li>
+                <li><strong>الحذف الكامل:</strong> إلغاء تثبيت التطبيق يزيل جميع البيانات المرتبطة نهائياً</li>
+                <li><strong>نسخ iCloud:</strong> يمكن حذف ملفات النسخ الاحتياطي يدوياً من تطبيق الملفات أو من شاشة إدارة النسخ الاحتياطي</li>
+            </ul>
+            <p>لا توجد بيانات مخزنة من جانبنا تتطلب تقديم طلب حذف.</p>
+        </div>
+
+        <div class="section" id="ar-10"><span class="section-number">القسم ١٠</span><h2>خصوصية الأطفال</h2>
+            <p>التطبيق مناسب لجميع الأعمار. نظراً لعدم جمعنا لأي معلومات شخصية من أي مستخدم، فإننا نلتزم تلقائياً بقانون حماية خصوصية الأطفال على الإنترنت (COPPA)، وأحكام اللائحة العامة لحماية البيانات (GDPR) المتعلقة بالقاصرين، واللوائح المماثلة حول العالم.</p>
+            <p>يمكن للآباء والأوصياء أن يطمئنوا بأن معلومات أطفالهم لا تُجمع أو تُتبع أو تُشارك عند استخدام هذا التطبيق.</p>
+        </div>
+
+        <div class="section" id="ar-11"><span class="section-number">القسم ١١</span><h2>المستخدمون الدوليون</h2>
+            <p>يدعم التطبيق ٤٠ لغة وهو متاح عالمياً. نظراً لعدم جمع أي بيانات شخصية أو نقلها، لا توجد عمليات نقل بيانات عابرة للحدود. يمتثل التطبيق لـ:</p>
+            <ul>
+                <li><strong>GDPR</strong> (اللائحة العامة لحماية البيانات في الاتحاد الأوروبي)</li>
+                <li><strong>CCPA</strong> (قانون خصوصية المستهلك في كاليفورنيا)</li>
+                <li><strong>PDPL</strong> (نظام حماية البيانات الشخصية في المملكة العربية السعودية)</li>
+                <li><strong>LGPD</strong> (القانون العام لحماية البيانات في البرازيل)</li>
+            </ul>
+            <p>أينما كنت في العالم، تبقى بياناتك على جهازك.</p>
+        </div>
+
+        <div class="section" id="ar-12"><span class="section-number">القسم ١٢</span><h2>حقوقك</h2>
+            <p>بموجب قوانين الخصوصية المعمول بها، قد يكون لديك الحق في الوصول إلى بياناتك الشخصية أو تصحيحها أو حذفها أو نقلها. نظراً لعدم جمع التطبيق أو تخزينه لأي بيانات شخصية على خوادم خارجية:</p>
+            <ul>
+                <li><strong>الوصول والنقل:</strong> جميع بياناتك بحوزتك بالفعل على جهازك. يمكنك تصديرها في أي وقت باستخدام ميزة النسخ الاحتياطي.</li>
+                <li><strong>التصحيح:</strong> يمكنك تعديل أي مهمة أو تذكير أو قائمة فحص مباشرة داخل التطبيق.</li>
+                <li><strong>الحذف:</strong> لديك التحكم الكامل لحذف أي بيانات داخل التطبيق أو بإلغاء تثبيته.</li>
+                <li><strong>التقييد:</strong> لا توجد معالجة آلية أو تصنيف لبياناتك خارج جهازك.</li>
+            </ul>
+        </div>
+
+        <div class="section" id="ar-13"><span class="section-number">القسم ١٣</span><h2>تحديثات السياسة</h2>
+            <p>قد نحدّث سياسة الخصوصية هذه لتعكس التغييرات في ميزات التطبيق أو القوانين المعمول بها. عند القيام بذلك:</p>
+            <ul>
+                <li>سيتم تحديث "تاريخ السريان" في أعلى هذه الصفحة</li>
+                <li>ستُبرز التغييرات الجوهرية في ملاحظات إصدار التطبيق</li>
+                <li>ستُنشر السياسة المحدّثة على نفس الرابط</li>
+            </ul>
+            <p>استمرار استخدام التطبيق بعد التغييرات يعني قبول السياسة المحدّثة.</p>
+        </div>
+
+        <div class="section" id="ar-14"><span class="section-number">القسم ١٤</span><h2>معلومات التواصل</h2>
+            <p>إذا كانت لديك أسئلة أو ملاحظات بخصوص سياسة الخصوصية هذه أو ممارسات التطبيق المتعلقة بالبيانات، يسعدنا تواصلك معنا:</p>
+            <div class="contact-grid">
+                <div class="contact-item"><div class="label">البريد الإلكتروني</div><div class="value"><a href="mailto:turki_fissal@me.com">turki_fissal@me.com</a></div></div>
+                <div class="contact-item"><div class="label">التطبيق</div><div class="value">أجندة - Agenda</div></div>
+                <div class="contact-item"><div class="label">المطوّر</div><div class="value">Turki Hasanin</div></div>
+                <div class="contact-item"><div class="label">الموقع</div><div class="value">المملكة العربية السعودية</div></div>
+            </div>
+            <p style="margin-top:16px; font-size:13.5px; color:var(--text3);">نسعى للرد على جميع الاستفسارات خلال ٤٨ ساعة.</p>
+        </div>
+
+        <div class="footer"><div class="footer-line"></div>© ٢٠٢٦ Turki Hasanin — جميع الحقوق محفوظة.<br>آخر مراجعة: ٢٧ فبراير ٢٠٢٦</div>
+    </div>
+
+    <script>
+        function switchLang(lang) {
+            document.getElementById('en').classList.toggle('hidden', lang !== 'en');
+            document.getElementById('ar').classList.toggle('hidden', lang !== 'ar');
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                btn.classList.toggle('active', btn.textContent.includes(lang === 'en' ? 'English' : 'العربية'));
+            });
+        }
+    </script>
+</body>
+</html>
